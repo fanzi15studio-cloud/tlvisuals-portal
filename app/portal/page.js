@@ -311,7 +311,7 @@ export default function PortalPage() {
     <>
       <header className="top">
         <div className="wrap">
-          <a className="brand" href="#haut"><img src="/tlv.png" alt="TL Visuals" /><span>Espace client</span></a>
+          <a className="brand" href="#haut"><img src="/tlv-noir.png" alt="TL Visuals" /><span>Espace client</span></a>
           <nav className="nav">{nav.map(([id, l]) => <a key={id} href={`#${id}`}>{l}</a>)}</nav>
           <div className="me">
             <span className="avatar" aria-hidden="true">{initiales}</span><span className="who">{client.contact}</span>

@@ -33,7 +33,7 @@ export default function LoginPage() {
   return (
     <div className="login-page">
       <div className="login-card">
-        <img src="/tlv.png" alt="TL Visuals" />
+        <img src="/tlv-noir.png" alt="TL Visuals" />
         <h1 className="login-title">Espace Client</h1>
         <p className="login-subtitle">Tous vos livrables au même endroit : films, photos, contrats et factures, à regarder et à télécharger.</p>
         <form className="login-form" onSubmit={handleSubmit}>

@@ -42,7 +42,7 @@ export default function LoginPage() {
         </form>
         {error && <p className="login-error">{error}</p>}
         <div className="login-footer">
-          <p>© 2026 Thomas Loiseau Visuals — Lausanne, Suisse</p>
+          <p>© 2026 Thomas Loiseau Visuals · Lausanne, Suisse</p>
           <p style={{ marginTop: 4 }}><a href="https://thomasloiseauvisuals.com" target="_blank" rel="noopener">thomasloiseauvisuals.com</a></p>
         </div>
       </div>

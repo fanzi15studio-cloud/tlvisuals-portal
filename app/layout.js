@@ -1,8 +1,8 @@
 import './globals.css';
 
 export const metadata = {
-  title: 'Espace Client — Thomas Loiseau Visuals',
-  description: 'Portail client — Accédez à vos livrables, documents et factures.',
+  title: 'Espace Client · Thomas Loiseau Visuals',
+  description: 'Portail client : accédez à vos livrables, documents et factures.',
 };
 
 export default function RootLayout({ children }) {

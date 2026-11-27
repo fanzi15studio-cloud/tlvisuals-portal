@@ -98,7 +98,7 @@ section.block { padding-block: 44px 8px; scroll-margin-top: 70px; }
 @media (hover: none) { .card .play { opacity: 1; } } /* écran tactile : pas de survol, le bouton lecture reste affiché */
 .card .play i { width: 48px; height: 48px; }
 .card .play i::after { border-left-width: 14px; border-top-width: 9px; border-bottom-width: 9px; margin-left: 4px; }
-.dur { position: absolute; right: 8px; bottom: 8px; background: rgba(0, 0, 0, .72); padding: 3px 7px; border-radius: 5px; }
+.dur { position: absolute; right: 8px; bottom: 8px; background: rgba(0, 0, 0, .72); color: #fff; padding: 3px 7px; border-radius: 5px; }
 .card .t { font-family: var(--display); font-weight: 800; font-size: 20px; line-height: 1.15; letter-spacing: -.015em; text-wrap: balance; }
 .vgrid .card .t { font: 500 13px/1.35 var(--body); letter-spacing: 0; }
 .card .sub { display: flex; flex-wrap: wrap; gap: 6px; }

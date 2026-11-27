@@ -214,3 +214,4 @@ footer .wrap { display: flex; gap: 16px; flex-wrap: wrap; justify-content: space
 .lb-top { color: #fff; }
 .lb-nav.prev { left: 12px; } .lb-nav.next { right: 12px; }
 @media (hover: none) { .lb-nav { display: none; } } /* au doigt : on glisse la photo */
+.cover { border-bottom: 1px solid var(--line); }

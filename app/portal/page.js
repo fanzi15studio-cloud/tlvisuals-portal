@@ -46,27 +46,46 @@ function couleurTexte(hex) {
 
 const ETAPES = ['Tournage', 'Montage', 'Musique', 'Validation', 'Livraison'];
 
-// Couleur du bandeau d'après le logo : un fond opaque est prolongé, un logo clair passe sur fond sombre.
-function fondDuLogo(img) {
+// Logo client détouré dans le navigateur (27/11) : le fond uni du fichier (blanc, gris, couleur) touché par les bords
+// devient transparent, le logo se pose sur le blanc du portail. Un logo surtout clair garde un bandeau sombre.
+function detoure(img) {
   try {
-    const c = document.createElement('canvas');
-    c.width = 48;
-    c.height = Math.max(1, Math.round((48 * img.naturalHeight) / img.naturalWidth) || 48);
-    const x = c.getContext('2d');
-    x.drawImage(img, 0, 0, c.width, c.height);
-    const d = x.getImageData(0, 0, c.width, c.height).data;
-    if (d[3] > 250) return '#' + [d[0], d[1], d[2]].map((v) => v.toString(16).padStart(2, '0')).join('');
-    // plus de 10 % de blanc ou d'argent : le logo se lit mal sur le crème, il passe sur fond sombre
-    let clair = 0, n = 0;
-    for (let i = 0; i < d.length; i += 4) {
-      if (d[i + 3] <= 128) continue;
-      n++;
-      const [r, g, b] = [d[i], d[i + 1], d[i + 2]];
-      if (0.299 * r + 0.587 * g + 0.114 * b > 185 && Math.max(r, g, b) - Math.min(r, g, b) < 40) clair++;
+    const k = Math.min(1, 900 / Math.max(img.naturalWidth, img.naturalHeight));
+    const w = Math.max(1, Math.round(img.naturalWidth * k)), h = Math.max(1, Math.round(img.naturalHeight * k));
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    const x = c.getContext('2d'); x.drawImage(img, 0, 0, w, h);
+    const im = x.getImageData(0, 0, w, h), d = im.data;
+    // fond = couleur des coins, s'ils sont opaques et proches entre eux
+    const coins = [0, w - 1, (h - 1) * w, h * w - 1].map((p) => p * 4);
+    let fond = null;
+    if (coins.every((p) => d[p + 3] > 240)) {
+      const [r0, g0, b0] = [d[coins[0]], d[coins[0] + 1], d[coins[0] + 2]];
+      if (coins.every((p) => Math.abs(d[p] - r0) + Math.abs(d[p + 1] - g0) + Math.abs(d[p + 2] - b0) < 45)) fond = [r0, g0, b0];
     }
-    return n && clair / n > 0.1 ? '#141412' : null;
+    if (fond) {
+      const ecart = (p) => Math.abs(d[p] - fond[0]) + Math.abs(d[p + 1] - fond[1]) + Math.abs(d[p + 2] - fond[2]);
+      const vu = new Uint8Array(w * h), pile = [];
+      for (let X = 0; X < w; X++) pile.push(X, (h - 1) * w + X);
+      for (let Y = 0; Y < h; Y++) pile.push(Y * w, Y * w + w - 1);
+      while (pile.length) {
+        const q = pile.pop(); if (vu[q]) continue; vu[q] = 1;
+        const e = ecart(q * 4); if (e > 70) continue;
+        d[q * 4 + 3] = e < 30 ? 0 : Math.round(255 * (e - 30) / 40); // bord adouci
+        const X = q % w, Y = (q - X) / w;
+        if (X > 0) pile.push(q - 1); if (X < w - 1) pile.push(q + 1);
+        if (Y > 0) pile.push(q - w); if (Y < h - 1) pile.push(q + w);
+      }
+      x.putImageData(im, 0, 0);
+    }
+    // logo surtout blanc ou argent : illisible sur le blanc, il garde un bandeau sombre
+    let clair = 0, n = 0;
+    for (let p = 0; p < d.length; p += 16) {
+      if (d[p + 3] <= 128) continue; n++;
+      if (0.299 * d[p] + 0.587 * d[p + 1] + 0.114 * d[p + 2] > 200 && Math.max(d[p], d[p + 1], d[p + 2]) - Math.min(d[p], d[p + 1], d[p + 2]) < 40) clair++;
+    }
+    return { src: fond ? c.toDataURL('image/png') : null, fond: n && clair / n > 0.35 ? '#141412' : '#ffffff' };
   } catch {
-    return null; // logo hébergé ailleurs : illisible pour le canvas, on garde le fond par défaut
+    return null; // logo hébergé ailleurs : illisible pour le canvas, on le laisse tel quel
   }
 }
 
@@ -252,6 +271,7 @@ export default function PortalPage() {
   const [photo, setPhoto] = useState(null);
   const [essaiLogo, setEssaiLogo] = useState(0);
   const [fondAuto, setFondAuto] = useState(null);
+  const [logoNet, setLogoNet] = useState(null);
 
   useEffect(() => {
     const code = sessionStorage.getItem('tlv_code');
@@ -297,7 +317,7 @@ export default function PortalPage() {
 
   const { client, documents, paiements } = data;
   const { enCours, collections, films, liens, galeries, une, verrou } = vue;
-  const fond = client.couleur || fondAuto || '#f3eee4';
+  const fond = client.couleur || fondAuto || '#ffffff';
   const idLogo = client.logo && client.logo.match(/[\w-]{25,}/)?.[0];
   const logos = !client.logo ? ['png', 'svg'].map((e) => `/logos/${slug(client.entreprise)}.${e}`)
     : [/drive\.google/.test(client.logo) && idLogo ? vignetteUrl(idLogo) : client.logo];
@@ -323,7 +343,7 @@ export default function PortalPage() {
       <main id="haut">
         <section className="cover" style={{ background: fond, color: couleurTexte(fond), '--fond': fond, '--txt': couleurTexte(fond) }}>
           <div className={`wrap${logo ? '' : ' nologo'}`}>
-            {logo && <img key={logo} src={logo} alt={client.entreprise} onError={() => setEssaiLogo((n) => n + 1)} onLoad={(e) => setFondAuto(fondDuLogo(e.currentTarget))} />}
+            {logo && <img key={logo} src={logoNet || logo} alt={client.entreprise} onError={() => setEssaiLogo((n) => n + 1)} onLoad={(e) => { if (logoNet) return; const r = detoure(e.currentTarget); if (r) { setFondAuto(r.fond); if (r.src) setLogoNet(r.src); } }} />}
             <div>
               {prenom && <span className="lbl">Bonjour {prenom}</span>}
               <h1>{client.entreprise}</h1>

@@ -44,6 +44,8 @@ h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -.02
 .ghost { background: none; border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; font-size: 13px; color: var(--mute); }
 .ghost:hover { color: var(--fg); border-color: var(--mute); }
 /* très petit écran (320-374 px) : sans l'avatar (décoratif) et avec un libellé plus petit, la barre tient sans déborder */
+@media (max-width: 560px) { .avatar { display: none; } .top .wrap { gap: 10px; } .me { gap: 6px; } .me .ghost { padding: 7px 11px; } } /* bouton Contact + Déconnexion tiennent sur un téléphone */
+@media (max-width: 400px) { .brand span { display: none; } } /* petit téléphone : le logo TL suffit */
 @media (max-width: 374px) { .avatar { display: none; } .brand span { font-size: 16px; } }
 
 /* bandeau client */
@@ -139,6 +141,15 @@ section.block { padding-block: 44px 8px; scroll-margin-top: 70px; }
 .pill.sent { color: var(--mute); background: var(--raise); }
 
 footer { margin-top: 60px; border-top: 1px solid var(--line); padding-block: 28px 40px; color: var(--mute); font-size: 13px; }
+/* bloc Contact (WhatsApp, e-mail) */
+.contact-card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; background: var(--raise); border: 1px solid var(--line); border-radius: 24px; padding: clamp(22px, 4vw, 36px); }
+.contact-card h2 { margin: 6px 0 4px; }
+.contact-card p { margin: 0; color: var(--mute); }
+.contact-card .row { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn.wa { background: #25D366; color: #fff; }
+.btn.wa:hover { filter: brightness(1.05); }
+.ghost.contact { color: var(--fg); text-decoration: none; }
+footer a { color: inherit; }
 footer .wrap { display: flex; gap: 16px; flex-wrap: wrap; justify-content: space-between; }
 
 /* lecteur */

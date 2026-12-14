@@ -44,6 +44,8 @@ function couleurTexte(hex) {
   return 0.299 * r + 0.587 * g + 0.114 * b > 150 ? '#1b1c3a' : '#f3eee4';
 }
 
+const WHATSAPP = '33781992812';
+const MAIL = 'contact@thomasloiseauvisuals.com';
 const ETAPES = ['Tournage', 'Montage', 'Musique', 'Validation', 'Livraison'];
 
 // Logo client détouré dans le navigateur (27/11) : le fond uni du fichier (blanc, gris, couleur) touché par les bords
@@ -334,6 +336,7 @@ export default function PortalPage() {
           <a className="brand" href="#haut"><img src="/tlv-noir.png" alt="TL Visuals" /><span>Espace client</span></a>
           <nav className="nav">{nav.map(([id, l]) => <a key={id} href={`#${id}`}>{l}</a>)}</nav>
           <div className="me">
+            <a className="ghost contact" href="#contact">Contact</a>
             <span className="avatar" aria-hidden="true">{initiales}</span><span className="who">{client.contact}</span>
             <button className="ghost" onClick={() => { sessionStorage.removeItem('tlv_code'); router.replace('/'); }}>Déconnexion</button>
           </div>
@@ -455,9 +458,28 @@ export default function PortalPage() {
             </div>
           </section>
         )}
+        <section className="block wrap" id="contact">
+          <div className="contact-card">
+            <div>
+              <span className="lbl">Contact</span>
+              <h2>Une question, un souci ?</h2>
+              <p>Écrivez-nous directement, par WhatsApp ou par e-mail.</p>
+            </div>
+            <div className="row">
+              <a className="btn wa" href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Bonjour Thomas, c'est ${prenom || client.entreprise} (${client.entreprise}). `)}`} target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+                WhatsApp
+              </a>
+              <a className="btn dl" href={`mailto:${MAIL}?subject=${encodeURIComponent(`Espace client · ${client.entreprise}`)}`}>
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                E-mail
+              </a>
+            </div>
+          </div>
+        </section>
       </main>
 
-      <footer><div className="wrap"><span>TL Visuals · Thomas Loiseau · <a href="https://thomasloiseauvisuals.com" target="_blank" rel="noopener">thomasloiseauvisuals.com</a></span><span>Une question sur une livraison ? Écrivez-moi, je réponds vite.</span></div></footer>
+      <footer><div className="wrap"><span>TL Visuals · Thomas Loiseau · <a href="https://thomasloiseauvisuals.com" target="_blank" rel="noopener">thomasloiseauvisuals.com</a></span><span>Contact : <a href={`mailto:${MAIL}`}>{MAIL}</a></span></div></footer>
 
       {ouvert && <Lecteur item={ouvert} verrou={verrou} onClose={() => setOuvert(null)} />}
       {photo && <Visionneuse liste={photo.liste} depart={photo.i} verrou={verrou} onClose={() => setPhoto(null)} />}
